@@ -1,11 +1,22 @@
-import { Button } from "@/components/ui/button"
-import TypographyH1 from "@/components/typography/H1"
+import React from "react"
+import { TypographyH1 } from "@/components/ui/TypographyH1"
+import { ThemeProvider } from "@/components/theme-provider"
+import NavBar from "./components/NavBar"
 
 function App() {
   return (
     <>
-        <TypographyH1>Joke Tax Chronicles</TypographyH1>
-     
+      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+        <NavBar/>
+        <main>
+        <TypographyH1 className="text-left">
+          Little
+           <br />
+          <span className="text-[#FFE8B2]">
+          Lemon</span>
+        </TypographyH1>
+        </main>
+     </ThemeProvider>
     </>
   )
 }
