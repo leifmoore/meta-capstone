@@ -110,7 +110,9 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-
+body{
+  @apply bg-[url('/bg-main.png')] bg-cover bg-center bg-fixed min-h-screen;
+}
 .nav-blur-top {
   @apply backdrop-blur-md;
 
