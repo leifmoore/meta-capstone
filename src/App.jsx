@@ -3,6 +3,7 @@ import { TypographyH1 } from "@/components/ui/TypographyH1"
 import { ThemeProvider } from "@/components/theme-provider"
 import NavBar from "./components/NavBar"
 
+
 function App() {
   return (
     <>
