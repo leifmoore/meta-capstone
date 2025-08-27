@@ -15,8 +15,11 @@ export default function NavBar() {
           <li className="inline-block mx-4"><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500 ">Order</a></li>
           <li className="inline-block mx-4"><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Login</a></li>
         </ul>
-        <ModeToggle />
-        <LucideShoppingCart className="ml-4 text-gray-800 dark:text-gray-200 hover:text-yellow-500" size={24} />
+        <div className='flex items-center'>
+          <ModeToggle />
+          <LucideShoppingCart className="ml-4 text-gray-800 dark:text-gray-200 hover:text-yellow-500" size={24} />
+        </div>
+        
 
     </nav>
   )
