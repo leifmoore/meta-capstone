@@ -6,10 +6,10 @@ import NavBar from "./components/NavBar"
 
 function App() {
   return (
-    <>
+    <div className="min-h-screen bg-[url('/bg-main.png')] bg-cover bg-center bg-fixed">
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
         <NavBar/>
-        <main>
+        <main className="px-10 py-10">
         <TypographyH1 className="text-left">
           Little
            <br />
@@ -18,7 +18,7 @@ function App() {
         </TypographyH1>
         </main>
      </ThemeProvider>
-    </>
+    </div>
   )
 }
 

@@ -5,7 +5,7 @@ import { LucideShoppingCart } from 'lucide-react'
 
 export default function NavBar() {
   return (
-    <nav className='flex mb-8 mx-auto border-b border-gray-200 dark:border-gray-700 py-4 px-8 justify-between items-center w-full'>
+    <nav className='fixed nav-blur-top top-0 left-0 right-0 z-50 flex mx-auto  py-4 px-10 justify-between items-center w-full '>
        <a href="#" className="font-semibold text-lg">
         <img src="/logo.png" alt="Little Lemon Logo"  className="h-12 w-auto"/>
         </a>
