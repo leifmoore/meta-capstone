@@ -1,7 +1,7 @@
 import React from 'react'
-import { TypographyH1 } from "./ui/TypographyH1"
-import { TypographyH2 } from './ui/TypographyH2'  
-import { TypographyP } from './ui/TypographyP'
+import { TypographyH1 } from "./typography/TypographyH1"
+import { TypographyH2 } from './typography/TypographyH2'  
+import { TypographyP } from './typography/TypographyP'
 import { Button } from './ui/button'
 
 export default function Hero() {
