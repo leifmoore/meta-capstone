@@ -1,8 +1,9 @@
 import React from "react"
 import { ThemeProvider } from "@/components/theme-provider"
 import NavBar from "./components/NavBar"
-import Hero from "./components/Hero"
+import Hero from "./pages/Hero"
 import Menu from "./pages/Menu"
+import Reviews from "./pages/Reviews"
 
 
 function App() {
@@ -16,6 +17,9 @@ function App() {
           </section>
           <section className="min-h-[calc(100vh-5rem)] flex items-center">
           <Menu/>
+          </section>
+           <section className="min-h-[calc(100vh-5rem)] flex items-center">
+          <Reviews/>
           </section>
         </main>
      </ThemeProvider>
