@@ -1,0 +1,49 @@
+import React from 'react'
+import { Card, CardAction, CardContent, CardDescription, CardFooter,CardHeader,CardTitle,} from "@/components/ui/card";
+import { Button } from '@/components/ui/button';
+import {formatGBP} from '@/lib/formatPrice';
+
+
+export default function MenuCard({dish}) {
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex flex-col md:flex-row">
+        {/* Left: image */}
+        <div className="w-full h-auto md:h-auto md:w-48 md:basis-48 shrink-0 rounded-lg md:rounded-lg overflow-hidden">
+          <img
+            src={dish.imageUrl}
+            alt={dish.imageAlt}
+            className="h-full w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+
+        {/* Right: text + price + CTA */}
+        <div className="w-full max-w-full flex flex-col min-w-0 p-4 align-center justify-between">
+            <CardTitle className="w-full text-2xl font-bold">{dish.title}</CardTitle>
+            <CardDescription className="text-md line-clamp-2 md:line-clamp-4">
+              {dish.description}
+            </CardDescription>
+            <CardFooter className="pt-4 flex items-center">
+              <span className="text-lg font-semibold w-full">
+                {formatGBP(dish.pricePence)}
+              </span>
+              <Button
+                variant="outline"
+                size="lg"
+                className="px-5 align-right ml-auto w-fit"
+                disabled={dish.available === false}
+                aria-label={
+                  dish.available === false
+                    ? `Sold out: ${dish.title}`
+                    : `Order a delivery: ${dish.title}`
+                }
+              >
+                {dish.available === false ? "Sold out" : "Order now"}
+              </Button>
+            </CardFooter>
+        </div>
+      </div>
+    </Card>
+  );
+}

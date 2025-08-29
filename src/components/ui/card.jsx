@@ -10,7 +10,7 @@ function Card({
     <div
       data-slot="card"
       className={cn(
-        "text-card-foreground flex flex-row gap-6 rounded-xl py-6 shadow-sm " +
+        "text-card-foreground flex flex-row gap-6 rounded-xl p-4 shadow-sm " +
         "backdrop-blur-md bg-white/10 dark:bg-black/20 " + 
         "border border-white/20 dark:border-white/10", 
         className
@@ -87,7 +87,7 @@ function CardFooter({
   return (
     <div
       data-slot="card-footer"
-      className={cn("flex items-center px-6 [.border-t]:pt-6", className)}
+      className={cn("flex items-center [.border-t]:pt-6", className)}
       {...props} />
   );
 }

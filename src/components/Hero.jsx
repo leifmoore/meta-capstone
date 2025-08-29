@@ -26,7 +26,7 @@ export default function Hero() {
             Book a Table
           </Button>
           <Button variant="default" size="lg" className="px-10">
-            Order
+            Order Now
           </Button>
         </div>
     </section>
