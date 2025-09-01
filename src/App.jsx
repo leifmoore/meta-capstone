@@ -13,13 +13,13 @@ function App() {
         <NavBar/>
         <main className="px-10 py-20">
           <section className="min-h-[calc(100vh-5rem)] flex items-center">
-          <Hero />
+            <Hero />
           </section>
           <section className="min-h-[calc(100vh-5rem)] flex items-center">
-          <Menu/>
+            <Menu/>
           </section>
            <section className="min-h-[calc(100vh-5rem)] flex items-center">
-          <Reviews/>
+            <Reviews/>
           </section>
         </main>
      </ThemeProvider>

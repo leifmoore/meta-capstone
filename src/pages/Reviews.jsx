@@ -1,7 +1,8 @@
 import React from 'react'
 import { TypographyH1 } from "@/components/typography/TypographyH1";
 import { TypographyH2 } from "@/components/typography/TypographyH2";
-import { reviews }         from "@/data/reviews";
+import { TypographyP }  from "@/components/typography/TypographyP";
+import {ReviewCard} from '@/components/ReviewCard';
 
 export default function Reviews() {
   return (
@@ -12,8 +13,10 @@ export default function Reviews() {
           Here's what our customers are saying about us
         </TypographyH2>
       </div>
+
        
-      <div className="grid min-h-screen w-full grid-cols=1 gap-8 md:grid-cols-2">
+      <div>
+         <ReviewCard/>
       </div>
     </section>
   )
