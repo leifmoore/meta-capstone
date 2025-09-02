@@ -12,7 +12,7 @@ export function ReviewCard() {
           key={review.id}
           className="bg-gray-900 text-white rounded-2xl shadow-lg max-w-sm flex-shrink-0 h-auto"
         >
-          <CardContent className="pt-6">
+          <CardContent className="p-4">
             <p className="text-sm mb-4">"{review.reviewText}"</p>
 
             <div
@@ -37,13 +37,10 @@ export function ReviewCard() {
                 <p className="text-xs text-gray-400">{review.date}</p>
               </div>
             </div>
-          </CardContent>
-
-          <CardFooter>
-            <Button className="w-full bg-gray-700 hover:bg-gray-600 text-white">
+              <Button className="w-full bg-gray-700 hover:bg-gray-600 text-white mt-4">
               Order Now
             </Button>
-          </CardFooter>
+          </CardContent>
         </Card>
       ))}
     </div>

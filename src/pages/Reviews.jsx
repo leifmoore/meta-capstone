@@ -6,7 +6,7 @@ import {ReviewCard} from '@/components/ReviewCard';
 
 export default function Reviews() {
   return (
-    <section className='self-center'>
+    <section className='self-center overflow-x-hidden'>
       <div className="mb-20">
         <TypographyH1 className="text-left">Reviews</TypographyH1>
         <TypographyH2 className="text-left">
