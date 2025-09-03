@@ -10,17 +10,20 @@ export function ReviewCard() {
       {reviews.map((review) => (
         <Card
           key={review.id}
-          className="bg-gray-900 text-white rounded-2xl shadow-lg max-w-sm flex-shrink-0 h-auto"
+          className="bg-gray-900 text-white rounded-2xl shadow-lg max-w-xs flex-shrink-0 h-auto"
         >
-          <CardContent className="p-4">
-            <p className="text-sm mb-4">"{review.reviewText}"</p>
+          <CardContent className="p-2 flex flex-col h-full">
+            <p className="text-sm mb-4 line-clamp-3">"{review.reviewText}"</p>
 
             <div
-              className="flex items-center"
+              className="flex items-start justify-between"
               aria-label={`Rating ${review.rating} out of 5`}
             >
-              {formatStars(review.rating)}
-              <span className="ml-2 font-semibold">{review.rating} / 5</span>
+              <span className="flex items-end ml-2">
+                <span className="text-2xl font-semibold">{review.rating}</span>
+                <span className="text-base ml-1 align-bottom"> / 5</span>
+              </span>
+              <span className="flex items-center" >{formatStars(review.rating)}</span>
             </div>
 
             <div className="flex items-center mt-4">
@@ -37,9 +40,11 @@ export function ReviewCard() {
                 <p className="text-xs text-gray-400">{review.date}</p>
               </div>
             </div>
-              <Button className="w-full bg-gray-700 hover:bg-gray-600 text-white mt-4">
+            <div className="mt-auto">
+              <Button variant="outline" className="w-full bg-gray-700 hover:bg-gray-600 text-white mt-4">
               Order Now
             </Button>
+            </div>
           </CardContent>
         </Card>
       ))}

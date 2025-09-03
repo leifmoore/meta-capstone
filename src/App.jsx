@@ -4,6 +4,8 @@ import NavBar from "./components/NavBar"
 import Hero from "./pages/Hero"
 import Menu from "./pages/Menu"
 import Reviews from "./pages/Reviews"
+import About from "./pages/About"
+import Footer from "./pages/Footer"
 
 
 function App() {
@@ -20,6 +22,12 @@ function App() {
           </section>
            <section className="min-h-[calc(100vh-5rem)] flex items-center">
             <Reviews/>
+          </section>
+          <section className="min-h-[calc(100vh-5rem)] flex items-center">
+            <About/>
+          </section>
+          <section className="min-h-[calc(100vh-5rem)] flex items-center">
+            <Footer/>
           </section>
         </main>
      </ThemeProvider>

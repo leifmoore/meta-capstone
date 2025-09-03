@@ -9,11 +9,11 @@ import { Star, StarHalf, Star as StarOutline } from "lucide-react";
 export function formatStars(rating) {
     const fullStars = Math.floor(rating);
     const halfStar = rating % 1 >= 0.5;
-     const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+    const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
     
     const stars = [
-        ...Array(fullStars).fill(<Star className="text-yellow-500 w-4 h-4" />),
-        ...(halfStar ? [<StarHalf className="text-yellow-500 w-4 h-4" />] : []),
+        ...Array(fullStars).fill(<Star fill="currentColor" className="text-yellow-500 w-4 h-4" />),
+        ...(halfStar ? [<StarHalf fill="currentColor" className="text-yellow-500 w-4 h-4" />] : []),
         ...Array(emptyStars).fill(<StarOutline className="text-yellow-500 w-4 h-4"/>),
     ];
 
