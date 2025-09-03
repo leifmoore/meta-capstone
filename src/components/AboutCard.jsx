@@ -37,8 +37,8 @@ export default function AboutCard() {
                       loading="lazy"
                     />
                     <div className="ml-3">
-                      <p className="font-semibold">Adrien Picollo</p>
-                      <p className="text-xs text-gray-400">Meet Adrien Piccolo, co-founder of Little Lemon Restaurant. With a passion for culinary arts and a vision for a cozy dining experience, Adrien has transformed the local food scene. His commitment to fresh ingredients and innovative recipes has made Little Lemon a beloved spot for food enthusiasts. </p>
+                      <p className="font-semibold pb-2">Adrien Picollo</p>
+                      <p className="text-xs text-card-foreground/80">Meet Adrien Piccolo, co-founder of Little Lemon Restaurant. With a passion for culinary arts and a vision for a cozy dining experience, Adrien has transformed the local food scene. His commitment to fresh ingredients and innovative recipes has made Little Lemon a beloved spot for food enthusiasts. </p>
                     </div>
                   </div>
                </CardContent>
@@ -52,8 +52,8 @@ export default function AboutCard() {
                       loading="lazy"
                     />
                     <div className="ml-3">
-                      <p className="font-semibold">Mario Limonelli</p>
-                      <p className="text-xs text-gray-400">"Meet Mario Limonelli, co-founder of Little Lemon Restaurant. Mario Limonelli, the innovative co-founder of Little Lemon, recounted his remarkable path to establishing the restaurant. Growing up in a quaint Italian village, he envisioned a place where genuine flavors could be shared with the world. "</p>
+                      <p className="font-semibold pb-2">Mario Limonelli</p>
+                      <p className="text-xs text-card-foreground/80">"Meet Mario Limonelli, co-founder of Little Lemon Restaurant. Mario Limonelli, the innovative co-founder of Little Lemon, recounted his remarkable path to establishing the restaurant. Growing up in a quaint Italian village, he envisioned a place where genuine flavors could be shared with the world. "</p>
                     </div>
                   </div>
               </CardContent>

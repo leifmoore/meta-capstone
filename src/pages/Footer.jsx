@@ -28,7 +28,7 @@ export default function Footer() {
           <FooterMenu/>
         </div>
       </div>
-      <div lassName="w-full px-4">
+      <div className="w-full px-4">
         <p className="text-sm text-center">All rights reserved © Little Lemon Ltd. {new Date().getFullYear()}</p>
       </div>
     </section>
