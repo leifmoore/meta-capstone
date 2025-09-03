@@ -129,7 +129,7 @@ body{
   @apply backdrop-blur-md;
 
   /* Editable fade point */
-  --fade-point: 60%;
+  --fade-point: 80%;
 
   mask-image: linear-gradient(to top, black var(--fade-point), transparent);
   -webkit-mask-image: linear-gradient(to top, black var(--fade-point), transparent);

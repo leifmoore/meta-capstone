@@ -1,22 +1,35 @@
 import React from 'react'
 import { Card, CardContent, CardDescription, CardFooter, CardTitle } from "@/components/ui/card"
+import { TypographyH2 } from './typography/TypographyH2'
 
 export default function FooterMenu() {
   return (
-    <Card className="overflow-hidden">
-        <footer className='w-full height-auto'>
-            <a href="#" className="font-semibold text-lg">
-            <img src="/logo.png" alt="Little Lemon Logo"  className="h-12 w-auto"/>
-            </a>
-            <div>
-                <ul>
-                <li className="inline-block mx-4"><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
-                <li className="inline-block mx-4"><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
-                <li className="inline-block mx-4"><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500 ">Link</a></li>
-                <li className="inline-block mx-4"><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
-                </ul>
-            </div>
-        </footer>
-    </Card>
+        <div className="grid grid-cols-3 gap-8">
+          <div className="space-y-4">
+           <TypographyH2>Navigation</TypographyH2>
+              <ul>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500 ">Link</a></li>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
+              </ul>
+          </div>
+          <div className="space-y-4">
+              <TypographyH2>Contact</TypographyH2>
+              <ul>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500 ">Link</a></li>
+              </ul>
+          </div>
+          <div className="space-y-4">
+              <TypographyH2>Social Media</TypographyH2>
+              <ul>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500">Link</a></li>
+              <li><a href="#" className="text-gray-800 dark:text-gray-200 hover:text-yellow-500 ">Link</a></li>
+              </ul>
+          </div>
+        </div>
   )
 }

@@ -27,7 +27,7 @@ function App() {
             <About/>
           </section>
         </main>
-        <footer className="min-h-[calc(100vh-5rem)] flex items-center nav-blur-bottom ">
+        <footer className="min-h-[calc(100vh-5rem)] w-full flex items-center nav-blur-bottom">
             <Footer/>
         </footer>
      </ThemeProvider>
