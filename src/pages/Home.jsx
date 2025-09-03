@@ -1,10 +1,10 @@
 import React from "react"
-import NavBar from "./components/NavBar"
-import Hero from "./pages/Hero"
-import Menu from "./pages/Menu"
-import Reviews from "./pages/Reviews"
-import About from "./pages/About"
-import Footer from "./pages/Footer"
+import NavBar from "../components/NavBar"
+import Hero from "../pages/Hero"
+import Menu from "../pages/Menu"
+import Reviews from "../pages/Reviews"
+import About from "../pages/About"
+import Footer from "../pages/Footer"
 
 
 function Home() {
