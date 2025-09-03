@@ -7,7 +7,7 @@ import FooterMenu from '@/components/FooterMenu';
 
 export default function Footer() {
   return (
-    <section className='self-center overflow-x-hidden min-h-screen'>
+    <section className='flex justify-between items-center w-full'>
       <div className="mb-20 flex">
         <img src="/logo.png" alt="Little Lemon Logo" className="h-1/2 w-auto mr-4"/>
         <div className="flex flex-col align-middle justify-center">

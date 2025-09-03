@@ -13,7 +13,7 @@ function App() {
     <>
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
         <NavBar/>
-        <main className="px-10 py-20">
+        <main className="px-10 py-20 justify-between">
           <section className="min-h-[calc(100vh-5rem)] flex items-center">
             <Hero />
           </section>
@@ -26,10 +26,10 @@ function App() {
           <section className="min-h-[calc(100vh-5rem)] flex items-center">
             <About/>
           </section>
-          <section className="min-h-[calc(100vh-5rem)] flex items-center">
-            <Footer/>
-          </section>
         </main>
+        <footer className="min-h-[calc(100vh-5rem)] flex items-center nav-blur-bottom ">
+            <Footer/>
+        </footer>
      </ThemeProvider>
     </>
   )

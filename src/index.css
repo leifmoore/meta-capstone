@@ -125,6 +125,16 @@ body{
   -webkit-mask-image: linear-gradient(to bottom, black var(--fade-point), transparent);
 }
 
+.nav-blur-bottom {
+  @apply backdrop-blur-md;
+
+  /* Editable fade point */
+  --fade-point: 60%;
+
+  mask-image: linear-gradient(to top, black var(--fade-point), transparent);
+  -webkit-mask-image: linear-gradient(to top, black var(--fade-point), transparent);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
