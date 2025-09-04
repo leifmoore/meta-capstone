@@ -15,7 +15,7 @@ export default function Hero() {
           Lemon</span>
         </TypographyH1>
         <TypographyH2 className="text-left mt-4 max-w-lg">
-          Chicago
+          Cambridge
         </TypographyH2>
         <TypographyP className="text-left mt-4 max-w-lg">
           Savor the zest of Italy at Little Lemon! 

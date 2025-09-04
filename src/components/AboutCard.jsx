@@ -23,7 +23,7 @@ export default function AboutCard() {
         <div className="w-full max-w-full flex flex-col min-w-0 p-4 align-center justify-start">
             <CardTitle className="w-full text-2xl font-bold">A Little Lemon Story</CardTitle>
             <CardDescription className="text-md line-clamp-2 md:line-clamp-4">
-             Welcome to Little Lemon, where every dish tells a story! Nestled in the heart of Chicago, we pride ourselves on serving authentic Italian cuisine made from the freshest ingredients. Our passion for food is reflected in our handcrafted pasta, rich sauces, and delightful desserts. Whether you're here for a casual meal or a special celebration, we aim to create a warm and inviting atmosphere that feels like home. Join us and experience the vibrant flavors of Italy, right in your neighborhood!
+             Welcome to Little Lemon, where every dish tells a story! Nestled in the heart of Cambridge, we pride ourselves on serving authentic Italian cuisine made from the freshest ingredients. Our passion for food is reflected in our handcrafted pasta, rich sauces, and delightful desserts. Whether you're here for a casual meal or a special celebration, we aim to create a warm and inviting atmosphere that feels like home. Join us and experience the vibrant flavors of Italy, right in your neighborhood!
             </CardDescription>
             <CardTitle className="pt-4 w-full text-2xl font-bold">Our Founders</CardTitle>
             <CardFooter className="pt-4 flex items-center gap-4">

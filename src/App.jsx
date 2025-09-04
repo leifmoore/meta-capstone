@@ -1,5 +1,5 @@
 import React from "react"
-import { ThemeProvider } from "@/components/theme-provider"
+
 import Home from "./pages/Home"
 import SignIn from "./pages/SignIn"
 import Book from "./pages/Book"
@@ -11,7 +11,6 @@ import { Routes, Route } from "react-router-dom"
 function App() {
   return (
     <>
-      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
         <Routes>
           <Route path ="/" element ={<Home/>}/>
           <Route path ="/login" element ={<SignIn/>}/>
@@ -19,7 +18,6 @@ function App() {
           <Route path ="/order" element ={<Order/>}/>
           <Route path ="/checkout" element ={<Checkout/>}/>
         </Routes>
-      </ThemeProvider>
     </>
   )
 }
