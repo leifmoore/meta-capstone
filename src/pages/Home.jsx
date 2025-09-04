@@ -10,7 +10,6 @@ import Footer from "../pages/Footer"
 function Home() {
   return (
     <>
-        <NavBar/>
         <main className="px-10 py-20 justify-between">
           <section className="min-h-[calc(100vh-5rem)] flex items-center">
             <Hero />
@@ -25,9 +24,6 @@ function Home() {
             <About/>
           </section>
         </main>
-        <footer className="min-h-[calc(100vh-5rem)] w-full flex items-center nav-blur-bottom">
-            <Footer/>
-        </footer>
     </>
   )
 }
