@@ -1,14 +1,18 @@
 import React from 'react'
-import { TypographyH1 } from "@/components/typography/TypographyH1";
-import { TypographyH2 } from "@/components/typography/TypographyH2";
-import { TypographyP }  from "@/components/typography/TypographyP";
-import {ReviewCard} from '@/components/ReviewCard';
-import AboutCard from '@/components/AboutCard';
+// import { useState } from 'react'
+import SignInForm from '@/components/forms/SignInForm'
+import SignUpForm from '@/components/forms/SignUpForm'
+import { useAuth } from '@/context/auth-context.jsx'
+
 
 export default function SignIn() {
-  return (
-    <section className='self-center overflow-x-hidden min-h-screen'>
-    
-    </section>
-  )
-}
+  const { authMode } = useAuth();
+  // const [authMode, setAuthMode] = useState("signin");
+  // const handleToggleAuthMode = () => {
+  //   setAuthMode(authMode === "signin" ? "signup" : "signin")
+  // }
+  
+  
+
+return authMode === "signin" ? <SignInForm/> : <SignUpForm /> 
+  }
