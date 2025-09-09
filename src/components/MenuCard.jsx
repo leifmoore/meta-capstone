@@ -2,6 +2,7 @@ import React from 'react'
 import { Card, CardAction, CardContent, CardDescription, CardFooter,CardHeader,CardTitle,} from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
 import {formatGBP} from '@/lib/formatPrice';
+import { Link } from 'react-router-dom';
 
 
 export default function MenuCard({dish}) {
@@ -29,9 +30,11 @@ export default function MenuCard({dish}) {
                 {formatGBP(dish.pricePence)}
               </span>
               <Button
+                asChild
                 variant="outline"
                 size="lg"
                 className="px-5 align-right ml-auto w-fit"
+                cursor="pointer"
                 disabled={dish.available === false}
                 aria-label={
                   dish.available === false
@@ -39,7 +42,7 @@ export default function MenuCard({dish}) {
                     : `Order a delivery: ${dish.title}`
                 }
               >
-                {dish.available === false ? "Sold out" : "Order now"}
+                <Link to="/order">{dish.available === false ? "Sold out" : "Order now"}</Link>
               </Button>
             </CardFooter>
         </div>

@@ -1,8 +1,8 @@
-// src/components/ReviewCard.jsx
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { formatStars } from "@/lib/formatStars.jsx";
-import { reviews } from "@/data/reviews"; // 👈 import your data directly
+import { reviews } from "@/data/reviews"; 
+import { Link } from "react-router-dom";
 
 export function ReviewCard() {
   return (
@@ -41,9 +41,9 @@ export function ReviewCard() {
               </div>
             </div>
             <div className="mt-auto">
-              <Button variant="outline" className="w-full bg-gray-700 hover:bg-gray-600 text-white mt-4">
-              Order Now
-            </Button>
+              <Button asChild variant="outline" cursor="pointer" className="w-full bg-gray-700 hover:bg-gray-600 text-white mt-4">
+                <Link to="/order">Order Now</Link>
+              </Button>
             </div>
           </CardContent>
         </Card>

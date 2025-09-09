@@ -3,6 +3,7 @@ import { TypographyH1 } from "../components/typography/TypographyH1"
 import { TypographyH2 } from '../components/typography/TypographyH2'  
 import { TypographyP } from '../components/typography/TypographyP'
 import { Button } from '../components/ui/button'
+import { Link } from 'react-router-dom'
 
 export default function Hero() {
   return (
@@ -22,11 +23,11 @@ export default function Hero() {
         </TypographyP>
         </div>
         <div className=" flex items-center justify-center gap-4 w-full">
-          <Button variant="blur" size="lg">
-            Book a Table
+          <Button asChild variant="blur" size="lg" cursor="pointer" className="px-10">
+            <Link to="/book"> Book a Table </Link>
           </Button>
-          <Button variant="default" size="lg" className="px-10">
-            Order Now
+          <Button asChild variant="default" size="lg" cursor="pointer" className="px-10" >
+            <Link to="/order">Order Now</Link>
           </Button>
         </div>
     </section>

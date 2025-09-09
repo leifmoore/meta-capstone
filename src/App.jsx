@@ -7,12 +7,14 @@ import Checkout from "./pages/Checkout"
 import { Routes, Route } from "react-router-dom"
 import NavBar from "./components/NavBar"
 import Footer from "./pages/Footer"
+import ScrollToTop from "./lib/ScrollToTop"
 
 
 function App() {
   return (
     <>
      <NavBar/>
+        <ScrollToTop/>
         <Routes>
           <Route path ="/" element ={<Home/>}/>
           <Route path ="/login" element ={<SignIn/>}/>
