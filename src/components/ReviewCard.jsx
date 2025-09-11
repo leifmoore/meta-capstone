@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 
 export function ReviewCard() {
   return (
-    <div className="flex gap-6 overflow-x-auto pb-4 px-2 scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-900 w-full">
+    <div className="flex gap-4 overflow-x-auto pb-4 px-2 scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-gray-900 w-full">
       {reviews.map((review) => (
         <Card
           key={review.id}

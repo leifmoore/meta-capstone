@@ -110,7 +110,11 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-html, body { overscroll-behavior: none; } 
+html, body { 
+  overscroll-behavior: none;
+  overflow-x: hidden;
+
+} 
 
 body{
   @apply bg-[url('/bg-main.png')] bg-cover bg-center bg-fixed min-h-screen;

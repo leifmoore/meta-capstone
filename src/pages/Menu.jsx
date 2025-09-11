@@ -14,7 +14,7 @@ export default function Menu() {
         </TypographyH2>
       </div>
        
-      <div className="grid min-h-screen w-full grid-cols=1 gap-8 md:grid-cols-2">
+      <div className="grid min-h-screen w-full grid-cols-1 gap-8 md:grid-cols-2">
           {menu.filter(d => d.available !== false).map(dish => (
           <MenuCard key={dish.id} dish={dish}/>
           ))}

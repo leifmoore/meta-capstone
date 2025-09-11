@@ -8,15 +8,15 @@ import { Instagram } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="min-h-[calc(100vh-5rem)] w-full flex items-center nav-blur-bottom">
+    <footer className="min-h-[calc(100vh-5rem)] w-full flex items-center nav-blur-bottom pt-8">
       <section className="flex flex-col gap-8 w-full">
         {/* Main footer content */}
         <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
           {/* Logo & Title */}
           <div className="flex items-center">
-            <img src="/logo.png" alt="Little Lemon Logo" className="h-auto w-1/4 mr-4"/>
-            <div>
-            <TypographyH1 className="text-left">
+          <img src="/logo.png" alt="Little Lemon Logo" className="h-24 sm:h-32 md:h-40 lg:h-48 w-auto object-contain" />
+          <div>
+            <TypographyH1 className="text-left text-4xl sm:text-5xl md:text-7xl">
               Little
                 <br />
               <span className="text-[#FFE8B2]">

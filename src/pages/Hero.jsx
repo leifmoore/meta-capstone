@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 
 export default function Hero() {
   return (
-    <section className="grid min-h-screen w-full grid-cols=1 gap-8 md:grid-cols-2">
+    <section className="min-h-screen w-full flex flex-col gap-8 pt-20 md:flex-row md:items-center md:justify-between md:gap-10 md:pt-0">
         <div className='self-center'>
         <TypographyH1 className="text-left">
           Little

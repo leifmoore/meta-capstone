@@ -4,7 +4,7 @@ import { TypographyH2 } from './typography/TypographyH2'
 
 export default function FooterMenu() {
   return (
-        <div className="grid grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 pl-4">
           <div className="space-y-4">
            <TypographyH2>Navigation</TypographyH2>
               <ul>

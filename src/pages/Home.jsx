@@ -10,7 +10,7 @@ import Footer from "../pages/Footer"
 function Home() {
   return (
     <>
-        <main className="px-10 py-20 justify-between">
+        <main className="container mx-auto px-4 justify-between pt-20">
           <section className="min-h-[calc(100vh-5rem)] flex items-center">
             <Hero />
           </section>
