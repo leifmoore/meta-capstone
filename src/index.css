@@ -116,6 +116,10 @@ html, body {
 
 } 
 
+main {
+  @apply pb-24 md:pb-0 pt-16;
+}
+
 body{
   @apply bg-[url('/bg-main.png')] bg-cover bg-center bg-fixed min-h-screen;
 }
