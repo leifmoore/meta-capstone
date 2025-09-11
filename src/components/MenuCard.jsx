@@ -8,9 +8,9 @@ import { Link } from 'react-router-dom';
 export default function MenuCard({dish}) {
   return (
     <Card className="overflow-hidden">
-      <div className="flex flex-col md:flex-row">
+      <div className="flex flex-col lg:flex-row">
         {/* Left: image */}
-        <div className="w-full h-auto md:h-auto md:w-48 md:basis-48 shrink-0 rounded-lg md:rounded-lg overflow-hidden">
+        <div className="w-full h-auto md:h-auto lg:w-48 md:basis-48 shrink-0 rounded-lg md:rounded-lg overflow-hidden">
           <img
             src={dish.imageUrl}
             alt={dish.imageAlt}

@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 export default function Hero() {
   return (
     <section className="min-h-screen w-full flex flex-col gap-8 pt-20 md:flex-row md:items-center md:justify-between md:gap-10 md:pt-0">
-        <div className='self-center'>
+        <div className='self-start md:self-center'>
         <TypographyH1 className="text-left">
           Little
            <br />
@@ -22,7 +22,7 @@ export default function Hero() {
           Savor the zest of Italy at Little Lemon! 
         </TypographyP>
         </div>
-        <div className=" flex items-center justify-center gap-4 w-full">
+        <div className=" flex items-center justify-start md:justify-center gap-4 w-full">
           <Button asChild variant="blur" size="lg" cursor="pointer" className="px-10">
             <Link to="/book"> Book a Table </Link>
           </Button>

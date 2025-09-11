@@ -11,7 +11,7 @@ export default function NavBar() {
   const base = "text-gray-800 dark:text-gray-200 hover:text-yellow-500 font-medium"
 
   const mobileItem = ({ isActive }) =>
-    `flex-1 flex flex-col items-center justify-center gap-1 py-2 rounded-full transition-all duration-200 text-white ${
+    `flex-1 flex flex-col items-center justify-center gap-1 py-2 rounded-full text-white ${
       isActive ? 'bg-white/10' : 'hover:bg-white/5'
     }`
   
@@ -56,8 +56,9 @@ export default function NavBar() {
     </div>
 
     {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-4 left-1/2 z-50 w-[90%] max-w-md -translate-x-1/2 rounded-full bg-black/70 backdrop-blur-md">
-        <div className="flex items-center justify-between h-20 px-2">
+      <nav className="md:hidden fixed bottom-4 left-1/2 z-50 w-[92%] max-w-md -translate-x-1/2
+                rounded-full bg-black/30 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
+        <div className="flex items-center justify-between h-16 px-3">
           <NavLink to="/" className={mobileItem} aria-label="Home">
             <Home className="w-6 h-6" />
             <span className="text-xs font-bold">Home</span>
