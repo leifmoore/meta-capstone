@@ -29,13 +29,13 @@ export default function SignInForm() {
 
   return (
     <section className="container flex flex-col items-center justify-center min-h-screen p-4 mx-auto">
-    <BackButton label="Back"/>
-    <Card className="flex flex-col w-full max-w-sm sm:max-w-md md:max-w-lg" >
+    <BackButton label="Home"/>
+    <Card className="flex flex-col w-full max-w-sm sm:max-w-md md:max-w-lg min-h-[28rem] sm:min-h-[30rem] gap-8" >
       <CardHeader className="flex flex-col items-center gap-1">
         <CardTitle>Sign In</CardTitle>
         <CardDescription>Sign in to your account</CardDescription>
         </CardHeader>
-      <CardContent>
+      <CardContent className="flex-1">
         <form id="signin-form" noValidate onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <Label htmlFor="email">Email</Label>
           <Input 
@@ -63,28 +63,28 @@ export default function SignInForm() {
             </p>
           )}
           <a href="#" className="text-sm text-[hsl(45,100%,85%,0.8)] hover:underline">Forgot password?</a>
-            <Button 
-              type="submit"
-              variant="default" 
-              className="w-full"
-              disabled={isLoading || !isValid}
-            >
-              {isLoading ? "Signing in..." : "Sign in"}
-            </Button>
         </form>
       </CardContent>
       <CardFooter className="flex flex-col gap-3">
-      <div className="text-sm text-center">
-              Don't have an account?{" "}
-              <Button 
-                variant="link" 
-                onClick={toggleAuthMode} 
-                className="px-2 py-0"
-              >
-                Sign up
-              </Button>
-            </div>
-          </CardFooter>
+        <div className="text-sm text-center">
+          <Button 
+            type="submit"
+            variant="default" 
+            className="w-full"
+            disabled={isLoading || !isValid}
+          >
+            {isLoading ? "Signing in..." : "Sign in"}
+          </Button>
+          Don't have an account?{" "}
+          <Button 
+            variant="link" 
+            onClick={toggleAuthMode} 
+            className="px-2 py-0"
+          >
+            Sign up
+          </Button>
+        </div>
+      </CardFooter>
     </Card>
     </section>
   )
