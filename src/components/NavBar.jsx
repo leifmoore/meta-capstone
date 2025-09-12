@@ -57,7 +57,7 @@ export default function NavBar() {
 
     {/* Mobile bottom nav */}
       <nav className="md:hidden fixed bottom-4 left-1/2 z-50 w-[92%] max-w-md -translate-x-1/2
-                rounded-full bg-black/30 backdrop-blur-md pb-[env(safe-area-inset-bottom)] mb-20">
+                rounded-full bg-black/30 backdrop-blur-md pb-[env(safe-area-inset-bottom)] mb-10">
         <div className="flex items-center justify-between h-16 px-3">
           <NavLink to="/" className={mobileItem} aria-label="Home">
             <Home className="w-6 h-6" />

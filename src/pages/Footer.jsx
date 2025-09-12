@@ -8,7 +8,7 @@ import { Instagram } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="min-h-[calc(100vh-5rem)] w-full flex items-center nav-blur-bottom pt-8">
+    <footer className="min-h-[calc(100vh-5rem)] w-full flex items-center nav-blur-bottom pt-8 pb-30">
       <section className="flex flex-col gap-8 w-full">
         {/* Main footer content */}
         <div className="flex flex-col md:flex-row items-start md:items-center gap-8">
