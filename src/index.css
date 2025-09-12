@@ -121,8 +121,14 @@ main {
 }
 
 body{
-  @apply bg-[url('/bg-main.png')] bg-cover bg-center bg-fixed min-h-screen;
+  @apply bg-[url('/bg-main.png')] bg-no-repeat bg-top min-h-svh md:bg-cover md:bg-center;
+  background-size: auto 100svh;
+  background-size: auto 100dvh /*safari support*/
 }
+@supports (height: 100dvh) { 
+  body { background-size: auto 100dvh; min-height: 100dvh; } 
+}
+
 .nav-blur-top {
   @apply backdrop-blur-md;
 
