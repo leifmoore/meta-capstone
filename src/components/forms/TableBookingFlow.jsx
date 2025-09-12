@@ -1,5 +1,5 @@
 import React, {useState} from 'react'
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck} from 'lucide-react'
 import { useForm, Controller } from  'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { bookingSchema } from '@/lib/bookingsSchema'
@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { DatePicker } from '../DatePicker'
+
+import BackButton from "@/components/BackButton.jsx"
 
 
 const timeSlots = [
@@ -57,6 +59,7 @@ export default function TableBookingFlow() {
 
   return (
     <section className="container flex flex-col items-center justify-center min-h-screen p-4 mx-auto">
+    <BackButton label="Home"/>
     <Card className ="max-w-2xl mx-auto flex flex-col w-full">
         <CardHeader>
             <CardTitle className="text-center text-3xl">Book a Table</CardTitle>
@@ -64,7 +67,7 @@ export default function TableBookingFlow() {
         </CardHeader>
     {step === 1 && (
         <>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-4">
             <div className="space-y-2">
                 <Label htmlFor="date">Select Date</Label>
                 <Controller
@@ -83,7 +86,7 @@ export default function TableBookingFlow() {
             </div>
             <div className="space-y-2">
                 <Label>Time</Label>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 max-h-25 overflow-y-auto ">
                     {timeSlots.map((time)=> (
                         <Button
                             key={time}
@@ -123,14 +126,14 @@ export default function TableBookingFlow() {
                 {errors.guests && <p classname="test-sm text-red-500"> {errors.guests.message}</p>}        
             </div>
           </CardContent>
-          <CardFooter className="justify-end px-6 py-8">
+          <CardFooter className="justify-end px-6 py-2">
             <Button type="button" onClick={handleContinue} className="w-full">Continue</Button>
           </CardFooter>
         </>
     )}
     {step === 2 && (
         <form onSubmit={handleSubmit(onSubmit)}>
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-4">
             <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
                 <Input 

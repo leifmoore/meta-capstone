@@ -1,4 +1,5 @@
 import React, {useEffect} from 'react'
+import BackButton from '@/components/BackButton'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useAuth } from '@/context/auth-context'
@@ -31,6 +32,7 @@ export default function SignUpForm() {
 
   return (
     <section className="container flex flex-col items-center justify-center min-h-screen p-4 mx-auto">
+      <BackButton label="Home"/>
       <Card className="flex flex-col w-full max-w-sm sm:max-w-md md:max-w-lg">
         <CardHeader className="flex flex-col items-center gap-1">
           <CardTitle>Create Account</CardTitle>

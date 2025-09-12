@@ -1,4 +1,5 @@
 import React from 'react'
+import BackButton from '@/components/BackButton'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useAuth } from '@/context/auth-context'
@@ -8,6 +9,7 @@ import { Card, CardContent, CardHeader, CardDescription, CardFooter, CardTitle }
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+
 
 
 export default function SignInForm() {
@@ -27,6 +29,7 @@ export default function SignInForm() {
 
   return (
     <section className="container flex flex-col items-center justify-center min-h-screen p-4 mx-auto">
+    <BackButton label="Back"/>
     <Card className="flex flex-col w-full max-w-sm sm:max-w-md md:max-w-lg" >
       <CardHeader className="flex flex-col items-center gap-1">
         <CardTitle>Sign In</CardTitle>
