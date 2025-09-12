@@ -27,7 +27,7 @@ export default function Hero() {
             <Link to="/book"> Book a Table </Link>
           </Button>
           <Button asChild variant="default" size="lg" cursor="pointer" className="px-10" >
-            <Link to="/order">Order Now</Link>
+            <Link to="/#menu">Order Now</Link>
           </Button>
         </div>
     </section>

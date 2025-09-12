@@ -42,7 +42,7 @@ export function ReviewCard() {
             </div>
             <div className="mt-auto">
               <Button asChild variant="outline" cursor="pointer" className="w-full bg-gray-700 hover:bg-gray-600 text-white mt-4">
-                <Link to="/order">Order Now</Link>
+                <Link to="/#menu">Order Now</Link>
               </Button>
             </div>
           </CardContent>

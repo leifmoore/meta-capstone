@@ -14,7 +14,7 @@ function Home() {
           <section className="min-h-[calc(100vh-5rem)] flex items-center">
             <Hero />
           </section>
-          <section className="min-h-[calc(100vh-5rem)] flex items-center">
+          <section id="menu" className="min-h-[calc(100vh-5rem)] flex items-center">
             <Menu/>
           </section>
            <section className="min-h-[calc(100vh-5rem)] flex items-center">

@@ -25,7 +25,7 @@ export default function FooterMenu() {
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to="/order" className={({ isActive }) => isActive ? active : base }>
+                  <NavLink to="/#menu" className={({ isActive }) => isActive ? active : base }>
                     Order
                   </NavLink>
                 </li>

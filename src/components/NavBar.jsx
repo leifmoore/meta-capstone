@@ -1,19 +1,30 @@
 import React from 'react'
 import { ModeToggle } from "./mode-toggle"
 import { LucideShoppingCart, Home, Calendar, Utensils, User, ShoppingCart } from 'lucide-react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/auth-context.jsx'
+import { useCart } from '@/context/cart-context.jsx'
 
 
 export default function NavBar() {
   const { authMode } = useAuth();
+  const { count } = useCart();
   const active = "text-yellow-500 font-semibold"
   const base = "text-gray-800 dark:text-gray-200 hover:text-yellow-500 font-medium"
+  const { pathname, hash } = useLocation();
+  const menuActive = pathname === '/' && hash === '#menu';
+  const homeActive = pathname === '/' && (!hash || hash === '');
 
-  const mobileItem = ({ isActive }) =>
-    `flex-1 flex flex-col items-center justify-center gap-1 py-2 rounded-full text-white ${
-      isActive ? 'bg-white/10' : 'hover:bg-white/5'
-    }`
+  const mobileItemClass = (isActive) =>
+    `flex-1 flex flex-col items-center justify-center gap-1 py-2 rounded-full text-white ${isActive ? 'bg-white/10' : 'hover:bg-white/5'}`
+
+  const handleHomeClick = (e) => {
+    // If already on Home without a hash, force scroll to top smoothly
+    if (homeActive) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
   
   
   return (
@@ -26,7 +37,7 @@ export default function NavBar() {
           </Link>
           <ul>
             <li className="inline-block mx-4">
-              <NavLink to="/" className={({ isActive }) => isActive ? active : base}>
+              <NavLink to="/" onClick={handleHomeClick} className={() => (homeActive ? active : base)} end>
                 Home
               </NavLink>
             </li>
@@ -36,7 +47,7 @@ export default function NavBar() {
               </NavLink>
             </li>
             <li className="inline-block mx-4">
-              <NavLink to="/order" className={({ isActive}) => isActive ? active : base}>
+              <NavLink to="/#menu" className={() => (menuActive ? active : base)}>
                 Order
               </NavLink>
             </li>
@@ -49,7 +60,14 @@ export default function NavBar() {
           <div className='flex items-center'>
             {/* <ModeToggle /> */}
             <NavLink to="/checkout" className={({ isActive }) => isActive ? active : base}>
-              <LucideShoppingCart size={24} />
+              <div className="relative">
+                <LucideShoppingCart size={24} />
+                {count > 0 && (
+                  <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">
+                    {count}
+                  </span>
+                )}
+              </div>
             </NavLink>
           </div>
       </nav>
@@ -59,23 +77,30 @@ export default function NavBar() {
       <nav className="md:hidden fixed bottom-4 left-1/2 z-50 w-[92%] max-w-md -translate-x-1/2
                 rounded-full bg-black/30 backdrop-blur-md pb-[env(safe-area-inset-bottom)] mb-5">
         <div className="flex items-center justify-between h-16 px-3">
-          <NavLink to="/" className={mobileItem} aria-label="Home">
+          <NavLink to="/" onClick={handleHomeClick} className={() => mobileItemClass(homeActive)} aria-label="Home">
             <Home className="w-6 h-6" />
             <span className="text-xs font-bold">Home</span>
           </NavLink>
-          <NavLink to="/book" className={mobileItem} aria-label="Book">
+          <NavLink to="/book" className={({ isActive }) => mobileItemClass(isActive)} aria-label="Book">
             <Calendar className="w-6 h-6" />
             <span className="text-xs font-bold">Book</span>
           </NavLink>
-          <NavLink to="/order" className={mobileItem} aria-label="Order">
+          <NavLink to="/#menu" className={() => mobileItemClass(menuActive)} aria-label="Order">
             <Utensils className="w-6 h-6" />
             <span className="text-xs font-bold">Order</span>
           </NavLink>
-          <NavLink to="/checkout" className={mobileItem} aria-label="Basket">
-            <ShoppingCart className="w-6 h-6" />
+          <NavLink to="/checkout" className={({ isActive }) => mobileItemClass(isActive)} aria-label="Basket">
+            <div className="relative">
+              <ShoppingCart className="w-6 h-6" />
+              {count > 0 && (
+                <span className="absolute -top-2 -right-3 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+            </div>
             <span className="text-xs font-bold">Basket</span>
           </NavLink>
-          <NavLink to="/login" className={mobileItem} aria-label="Account">
+          <NavLink to="/login" className={({ isActive }) => mobileItemClass(isActive)} aria-label="Account">
             <User className="w-6 h-6" />
             <span className="text-xs font-bold">Account</span>
           </NavLink>

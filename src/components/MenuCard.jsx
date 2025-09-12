@@ -3,9 +3,11 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter,CardHeader,C
 import { Button } from '@/components/ui/button';
 import {formatGBP} from '@/lib/formatPrice';
 import { Link } from 'react-router-dom';
+import { useCart } from '@/context/cart-context.jsx';
 
 
 export default function MenuCard({dish}) {
+  const { addItem } = useCart();
   return (
     <Card className="overflow-hidden">
       <div className="flex flex-col lg:flex-row">
@@ -30,7 +32,6 @@ export default function MenuCard({dish}) {
                 {formatGBP(dish.pricePence)}
               </span>
               <Button
-                asChild
                 variant="outline"
                 size="lg"
                 className="px-5 align-right ml-auto w-fit"
@@ -39,10 +40,11 @@ export default function MenuCard({dish}) {
                 aria-label={
                   dish.available === false
                     ? `Sold out: ${dish.title}`
-                    : `Order a delivery: ${dish.title}`
+                    : `Add to cart: ${dish.title}`
                 }
+                onClick={() => addItem(dish)}
               >
-                <Link to="/order">{dish.available === false ? "Sold out" : "Order now"}</Link>
+                {dish.available === false ? "Sold out" : "Add to Cart"}
               </Button>
             </CardFooter>
         </div>
