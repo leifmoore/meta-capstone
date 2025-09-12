@@ -13,7 +13,7 @@ import ScrollToTop from "./lib/ScrollToTop"
 function App() {
   return (
     <>
-    {/* <div className="fixed inset-0 -z-10 bg-[url('/bg-main.png')] bg-no-repeat bg-top bg-[length:auto_100svh] md:bg-cover md:bg-center" /> */}
+    <div aria-hidden="true" className="fixed inset-0 -z-10 bg-[url('/bg-main.png')] bg-no-repeat bg-top bg-[length:auto_100svh] md:bg-cover md:bg-center" />
      <NavBar/>
         <ScrollToTop/>
         <Routes>

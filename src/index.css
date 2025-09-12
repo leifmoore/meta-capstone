@@ -119,15 +119,20 @@ html, body {
 main {
   @apply pb-24 md:pb-0 pt-16;
 }
-
-body{
-  @apply bg-[url('/bg-main.png')] bg-no-repeat bg-top min-h-svh md:bg-cover md:bg-center;
-  background-size: auto 100svh;
-  background-size: auto 100dvh /*safari support*/
+body { 
+  @apply min-h-svh; 
 }
 @supports (height: 100dvh) { 
-  body { background-size: auto 100dvh; min-height: 100dvh; } 
+  body { min-height: 100dvh; } 
 }
+/* body{
+  @apply bg-[url('/bg-main.png')] bg-no-repeat bg-top min-h-svh md:bg-cover md:bg-center;
+  background-size: auto 100svh;
+  background-size: auto 100dvh 
+} */
+/* @supports (height: 100dvh) { 
+  body { background-size: auto 100dvh; min-height: 100dvh; } 
+} */
 
 .nav-blur-top {
   @apply backdrop-blur-md;
