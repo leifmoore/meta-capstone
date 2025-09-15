@@ -24,8 +24,9 @@ export default function ScrollToTop() {
         }
       }, 0);
     } else {
-      // No anchor -> ensure top on hash clear or same-route Home click
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // No anchor: avoid forcing a top scroll on hash changes so
+      // in-page observers (like leaving #menu) don't jump the user.
+      // Home button already handles smooth scroll explicitly.
     }
   }, [pathname, hash, search]);
 

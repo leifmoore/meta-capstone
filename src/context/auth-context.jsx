@@ -1,16 +1,16 @@
 import React, {createContext, useContext, useState} from "react";
 import { data } from "react-router-dom";
-import {z} from "zod";
+import { z } from "zod";
 
 export const signInSchema = z.object({
-    email: z.email("Invalid email address"),
+    email: z.string().email("Invalid email address"),
     password: z.string().min(6, "Password must be at least 6 characters"),  
 })
 
 export const signUpSchema = z.object({
-email: z.email("Invalid email address"),
-password: z.string().min(6, "Password must be at least 6 characters"),
-confirmPassword: z.string()
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
     path: ["confirmPassword"],

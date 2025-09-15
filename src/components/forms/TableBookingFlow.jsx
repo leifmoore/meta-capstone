@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import { CircleCheck} from 'lucide-react'
 import { useForm, Controller } from  'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -8,21 +8,22 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { DatePicker } from '../DatePicker'
+import { DatePicker } from '@/components/DatePicker'
 
 import BackButton from "@/components/BackButton.jsx"
 
 
-const timeSlots = [
-"12:00", "12:30", "13:00", "13:30",
-"14:00", "14:30", "15:00", "15:30",
-"16:00", "16:30", "17:00", "17:30",
-"18:00", "18:30", "19:00", "19:30",
-"20:00", "20:30", "21:00", "21:30",
+const DEFAULT_TIME_SLOTS = [
+  "12:00", "12:30", "13:00", "13:30",
+  "14:00", "14:30", "15:00", "15:30",
+  "16:00", "16:30", "17:00", "17:30",
+  "18:00", "18:30", "19:00", "19:30",
+  "20:00", "20:30", "21:00", "21:30",
 ];
 
 export default function TableBookingFlow() {
     const [step, setStep] = useState(1);
+    const [timeSlots, setTimeSlots] = useState(DEFAULT_TIME_SLOTS);
 
     const {
         register, 
@@ -46,15 +47,57 @@ export default function TableBookingFlow() {
          });
 
     const selectedTime = watch("time");
+    const selectedDate = watch("date");
+
+    // When the date changes, fetch available times from the external API (if present)
+    useEffect(() => {
+      if (!selectedDate) {
+        setTimeSlots(DEFAULT_TIME_SLOTS);
+        return;
+      }
+
+      const api = typeof window !== 'undefined' ? window.fetchAPI : undefined;
+      let nextSlots = DEFAULT_TIME_SLOTS;
+      try {
+        if (typeof api === 'function') {
+          const slots = api(new Date(selectedDate));
+          if (Array.isArray(slots) && slots.length > 0) {
+            nextSlots = slots;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch times from API:', err);
+      }
+      setTimeSlots(nextSlots);
+
+      // Clear previously selected time if it isn't available for the new date
+      if (selectedTime && !nextSlots.includes(selectedTime)) {
+        setValue("time", "", { shouldDirty: true });
+        trigger("time");
+      }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedDate]);
     const handleContinue = async () => {
         const fields = step === 1 ? ["date", "time", "guests"] : ["name", "email", "phone"];
         const valid = await trigger(fields);
         if (valid) setStep(step+1);
     };
 
-    const onSubmit = async(data) => {
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        setStep(4);
+    const onSubmit = async (data) => {
+      try {
+        const submit = typeof window !== 'undefined' ? window.submitAPI : undefined;
+        // submitAPI from the provided script is synchronous and returns true/false
+        const ok = typeof submit === 'function' ? submit(data) : true; // fallback to success if not available
+        if (ok) {
+          setStep(4);
+        } else {
+          // If the API indicates failure, surface a simple error
+          alert('Sorry, your booking could not be confirmed. Please try another time.');
+        }
+      } catch (err) {
+        console.error('submitAPI error:', err);
+        alert('An error occurred submitting your booking. Please try again.');
+      }
     };
 
   return (
@@ -100,6 +143,9 @@ export default function TableBookingFlow() {
                             {time}
                         </Button>
                     ))}
+                    {timeSlots.length === 0 && (
+                      <span className="text-sm text-muted-foreground">No times available for the selected date.</span>
+                    )}
                 </div>
                 {errors.time && <p className="text-sm text-red-500">{errors.time.message}</p>}
             </div>

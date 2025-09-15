@@ -21,6 +21,19 @@
     <meta name="twitter:description" content="Fresh Mediterranean cuisine, online ordering, and table booking." />
     <meta name="twitter:image" content="/logo.png" />
     <title>Little Lemon</title>
+    <!-- Booking API (exposes global fetchAPI, submitAPI). Raw GitHub can be MIME-blocked; include local fallback. -->
+    <script defer src="https://courseraap.github.io/capstone/api.js"></script>
+    <script>
+      // Fallback to local copy if remote fails or does not expose globals
+      (function ensureBookingApi(){
+        if (!(window && window.fetchAPI && window.submitAPI)) {
+          var s = document.createElement('script');
+          s.defer = true;
+          s.src = '/api.js';
+          document.head.appendChild(s);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
