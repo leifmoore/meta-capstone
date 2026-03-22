@@ -12,9 +12,17 @@ function Home() {
   const menuRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
+  const hashRef = useRef(location.hash)
+
+  // Keep hashRef current without triggering observer recreation
+  useEffect(() => {
+    hashRef.current = location.hash
+  }, [location.hash])
 
   // Keep URL hash in sync with whether the #menu section is in view.
   // When leaving the order section, reset to home (no hash).
+  // navigate is referentially stable in React Router, so the observer
+  // is created once on mount and not torn down on every hash change.
   useEffect(() => {
     const el = menuRef.current
     if (!el) return
@@ -23,9 +31,9 @@ function Home() {
       ([entry]) => {
         if (!entry) return
         if (entry.isIntersecting) {
-          if (location.hash !== "#menu") navigate("/#menu", { replace: true })
+          if (hashRef.current !== "#menu") navigate("/#menu", { replace: true })
         } else {
-          if (location.hash === "#menu") navigate("/", { replace: true })
+          if (hashRef.current === "#menu") navigate("/", { replace: true })
         }
       },
       { threshold: 0.4 }
@@ -33,7 +41,7 @@ function Home() {
 
     observer.observe(el)
     return () => observer.disconnect()
-  }, [navigate, location.hash])
+  }, [navigate])
   return (
     <>
         <main className="container mx-auto px-4 justify-between pt-20">
