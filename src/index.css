@@ -110,11 +110,12 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-html, body { 
+html, body {
   overscroll-behavior: none;
+}
+body {
   overflow-x: hidden;
-
-} 
+}
 
 main {
   @apply pb-24 md:pb-0 pt-16;

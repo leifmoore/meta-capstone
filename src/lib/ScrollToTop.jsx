@@ -20,7 +20,11 @@ export default function ScrollToTop() {
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const rect = el.getBoundingClientRect();
+          const alreadyInView = rect.top < window.innerHeight && rect.bottom > 0;
+          if (!alreadyInView) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
       }, 0);
     } else {
